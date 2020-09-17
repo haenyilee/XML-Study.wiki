@@ -426,7 +426,84 @@ public class DomManager2 {
 }
 
 ```
+#### 4. SAX
+(1) XMLParser 클래스 제작
+- SAXParser 재정의? 오버라이딩?
+```JAVA
+package com.sist.dom;
 
+import org.xml.sax.Attributes;
+import org.xml.sax.SAXException;
+import org.xml.sax.helpers.DefaultHandler;
+
+public class XMLParser extends DefaultHandler{
+	
+	@Override
+	public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
+		// System.out.println(qName+"태그 읽기 시작");
+		if(qName.equals("sawon"))
+		{
+			String sabun=attributes.getValue("sabun");
+			String name=attributes.getValue("name");
+			String dept=attributes.getValue("dept");
+			System.out.println(sabun+" "+name+" " +dept);			
+		}
+		
+		// XML읽을 때, 태그명과 속성명이 일치해야 함!
+	}
+
+	@Override
+	public void startDocument() throws SAXException {
+		System.out.println("XML문서가 시작!!");
+	}
+
+	@Override
+	public void endDocument() throws SAXException {
+		System.out.println("XML 문서 읽기 종료!!");
+	}
+
+
+	@Override
+	public void endElement(String uri, String localName, String qName) throws SAXException {
+		System.out.println(qName+"태그 읽기 종료");
+	}
+
+	
+}
+
+```
+
+(2) SAXManager 클래스 파일 제작하기
+```java
+package com.sist.dom;
+
+import java.io.*;
+
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
+
+public class SAXManager {
+
+	public static void main(String[] args) {
+		try {
+			// 1. SAX파서기를 생성하는 클래스 만들기
+			SAXParserFactory spf=SAXParserFactory.newInstance();
+			
+			// 2. SAX파서기 가져오기
+			SAXParser sp=spf.newSAXParser();
+			
+			// 3. 파일 읽기 요청하기
+			XMLParser xp=new XMLParser();
+			
+			// 
+			sp.parse(new File("C:\\webDev\\20200917-JxspStudy1\\src\\com\\sist\\dom\\sawon2.xml"), xp);
+			
+		} catch (Exception e) {}
+	}
+
+}
+
+```
 
 
 ### 메모리에 저장되는 형식
