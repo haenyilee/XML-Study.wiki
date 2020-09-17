@@ -42,16 +42,22 @@
 
 ### XML태그의 구조
 - 태그명+구조
+(1)
 ```
 <태그>데이터저장</태그> 
 <td>데이터 출력</td> ==> text()
 ```
+(2) 
 ```
 <태그속성="데이터 저장"/>
 <img src=""/> ==> attr("src")
 ```
 - 문법사항은 DTD안에 있는 태그나 속성만 사용해야 한다.
 - HTML은 자유롭게 사용할 수 있다는 점이 차이점이다.
+
+
+
+
 
 ### XML 데이터 읽는 방법
 #### 1. JAXB
@@ -243,6 +249,9 @@ public class NewsManager {
 	
 </sawon>
 ```
+
+#### 3. 속성값을 불러오는 방법 : SAX
+
 
 ### 메모리에 저장되는 형식
 ![](https://lh3.googleusercontent.com/proxy/IrcF0WgeDs3SPGPqWcwwMuAuYHoImnsz3vKA59LXDzR9uO7iCQvLaCKG5zJhVliaeWXTyEF9vdj_YmReeaPE0AgLXB3rYZTWC-bfOwgtY8thhXCjjWzmCnnoEmdiijY)
