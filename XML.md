@@ -205,4 +205,46 @@ public class NewsManager {
 ```
 (6) news.jsp 제작
 
+#### 2. DOM
+(1) 테이블과 동일한 형식으로 XML파일 제작
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sawon>						<!-- 테이블명 -->
+	<list>					<!-- Record, Row -->
+		<sabun>1</sabun>	<!-- Column명 -->
+		<name>홍길동</name>
+		<dept>개발부</dept>
+		<job>사원</job>
+		<sal>3000</sal>
+	</list>
+	<list>
+		<sabun>2</sabun>
+		<name>심청이</name>
+		<dept>개발부</dept>
+		<job>대리</job>
+		<sal>3800</sal>
+	</list>	
+	<list>
+		<sabun>3</sabun>
+		<name>박문수</name>
+		<dept>총무부</dept>
+		<job>과장</job>
+		<sal>4500</sal>
+	</list>	
+	
+</sawon>
+```
 
+### 메모리에 저장되는 형식
+![](https://lh3.googleusercontent.com/proxy/IrcF0WgeDs3SPGPqWcwwMuAuYHoImnsz3vKA59LXDzR9uO7iCQvLaCKG5zJhVliaeWXTyEF9vdj_YmReeaPE0AgLXB3rYZTWC-bfOwgtY8thhXCjjWzmCnnoEmdiijY)
+#### 1. List 방식
+- 일반 변수, 클래스
+#### 2. Tree 방식
+- DOM파싱하면 트리 형식으로 저장됨
+- Document
+- 태그는 Elemnet
+- NodeList
+- TextNode
+- ML (HTML , XML)
+- Document Object Model (DOM)
+- Simple API for XML (SAX)
