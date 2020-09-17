@@ -1,10 +1,10 @@
-## XML이란?
+### XML이란?
 - XML은 데이터를 문서로 저장해서 오라클 없이도 데이터를 가져와서 쓰기 위함이 기본 목적이다.
 
-## XML파싱이란?
+### XML파싱이란?
 - 태그의 속성값을 읽어 오는 과정
 
-## XML 파싱의 종류
+### XML 파싱의 종류
 #### 1. JAXB
 - 외부에서 데이터를 XML로 보내는 경우에 주로 사용함
 - Java와 XML을 연결하는 라이브러리임
@@ -23,7 +23,7 @@
 - 기억해야 하는 이유 : 에러가 주로 SAX에서 발생하기 때문이다.
 
 
-## XML태그란?
+### XML태그란?
 - 사용자 정의 태그이다. 
 - 고정태그가 아니기 때문에 어떤 목적으로 만들었는지 알 수 없다.
 - 업체에서 제공하는 XML태그만 사용해야 한다.
@@ -31,7 +31,7 @@
 - XML태그와 속성이 어떤게 있는지 알 수 없기 때문에, 
 <BR>어떤 태그가 있는지 태그나 속성의 목록을 제공해주는 것이 DTD파일이다.
 
-## XML태그의 구조
+### XML태그의 구조
 - 태그명+구조
 ```
 <태그>데이터저장</태그> 
@@ -44,7 +44,7 @@
 - 문법사항은 DTD안에 있는 태그나 속성만 사용해야 한다.
 - HTML은 자유롭게 사용할 수 있다는 점이 차이점이다.
 
-## XML 데이터 읽기
+### XML 데이터 읽는 방법
 #### 1. JAXB
 (1) 자바 클래스와 XML의 태그를 매칭시켜야 한다.
 - 태그 안에 태그가 있는 경우에는 자바 클래스로 제작해야 한다.
@@ -68,4 +68,141 @@
 	</channel>
 </rss>
 ```
+
+(2) 루트 클래스 = Rss클래스 제작
+- rss태그가 전체 태그를 감싸고 있기 때문에 root임
+```java
+package com.sist.xml;
+
+import javax.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
+public class Rss {
+	private Channel channel= new Channel();
+
+	public Channel getChannel() {
+		return channel;
+	}
+
+	public void setChannel(Channel channel) {
+		this.channel = channel;
+	}
+	
+}
+```
+(3) Channel클래스 제작
+- 밑에 50개의 Item 태그를 가지고 있기 때문에 List에 데이터를 모아주어야 한다.
+```java
+package com.sist.xml;
+
+import java.util.*;
+
+public class Channel {
+	private List<Item> list = new ArrayList<Item>();
+
+	public List<Item> getList() {
+		return list;
+	}
+
+	public void setList(List<Item> list) {
+		this.list = list;
+	}
+	
+}
+```
+
+(4) Item클래스 제작
+```java
+package com.sist.xml;
+
+public class Item {
+	private String title;
+	private String description;
+	private String author;
+	private String link;
+	public String getTitle() {
+		return title;
+	}
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	public String getDescription() {
+		return description;
+	}
+	public void setDescription(String description) {
+		this.description = description;
+	}
+	public String getAuthor() {
+		return author;
+	}
+	public void setAuthor(String author) {
+		this.author = author;
+	}
+	public String getLink() {
+		return link;
+	}
+	public void setLink(String link) {
+		this.link = link;
+	}
+
+}
+```
+
+(5) XML에 있는 데이터를 채우는 클래스 제작
+```java
+package com.sist.xml;
+import java.util.*;
+
+import javax.xml.bind.JAXBContext;
+import javax.xml.bind.Unmarshaller;
+
+import com.sun.jmx.remote.internal.Unmarshal;
+
+import java.net.*;
+
+public class NewsManager {
+	public List<Item> newsAllData(String fd)
+	{
+		List<Item> list = new ArrayList<Item>();
+		
+		try {
+			// 1. 웹사이트에 연결
+			/*
+				where=rss(XML로 전송 받는 부분)
+				query=(사용자가 보내준 검색이를 받는 부분) 
+					- 한글을 보내게 되면 반드시 인코딩해서 보내야함
+					- 인코딩 할 때 사용하는 api : import java.net.*
+					- 웹서버에 데이터 전송 시 인코딩해서 전송하는 메소드 : URLEncoder
+			 */
+			String strUrl="http://newssearch.naver.com/search.naver?where=rss&query="
+					+ URLEncoder.encode(fd,"UTF-8");
+			
+			// 2. 실제 연결하는 클래스 : URL
+			URL url= new URL(strUrl);
+			
+			// 3. 명령을 내리기
+			/*
+				- @XMLRootElemnet가 붙어 있는 클래스를 보내야함
+			 */
+			JAXBContext jb=JAXBContext.newInstance(Rss.class);
+			
+			// 4. 파싱을 해서 데이터를 읽어온 뒤, 자바 클래스에 값을 넣어주도록 설정 요청
+			Unmarshaller un=jb.createUnmarshaller();
+			
+			// 5. 값을 채워주기
+			Rss rss= (Rss) un.unmarshal(url);
+			list=rss.getChannel().getItem();
+			
+			
+			
+			
+			
+		} catch (Exception e) {}
+		
+		return list;
+	}
+}
+```
+(6) news.jsp 제작
+
 
