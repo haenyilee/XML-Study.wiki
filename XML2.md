@@ -293,6 +293,7 @@ private static int recipeTotalPage()
 (2) 링크 연결된 페이지 만들기 : chef_list.jsp
 (3) chef-mapper에서 데이터 가져오는 문장 작성하기
 (4) DAO에서 데이터 가져오기
+(5) DAO에서 얻어온 데이터를 chef_list.jsp에서 출력하기
 
 
 ### 자료구조
