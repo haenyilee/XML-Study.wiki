@@ -171,10 +171,10 @@
 ```
 
 #### 4. 화면출력하기
-(1) WebContent에 recipe폴더 만들기
-(2) recipe.jsp파일 만들기
-(3) bootstrap 받아오기
-(4) 데이터 받아오기
+(1) WebContent에 recipe폴더 만들기 <br>
+(2) recipe.jsp파일 만들기 <br>
+(3) bootstrap 받아오기 <br>
+(4) 데이터 받아오기 <br>
 
 1. 사용자의 요청 내역 받기 (페이지)
 2. 요청을 받아서 데이터베이스에 있는 데이터를 받아오기
